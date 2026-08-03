@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
     <link rel="stylesheet" href="assests/css/style.css">
+    <link rel="icon" type="image/png" href="assests/images/CDX.png" />
 </head>
 <body>
     <div id="loader">
@@ -95,6 +96,35 @@
         <div class="modal">
             <button class="modal-close" id="modalClose">&times;</button>
             <div id="modalContent"></div>
+        </div>
+    </div>
+    <!-- AI Chatbot Widget -->
+    <div class="ai-chatbot" id="aiChatbot">
+        <button class="chat-toggle-btn" id="chatToggleBtn">
+            <i class="fas fa-robot"></i>
+        </button>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <div class="header-info">
+                    <div class="bot-avatar"><i class="fas fa-robot"></i></div>
+                    <div>
+                        <h4>CDX Assistant</h4>
+                        <span class="status-dot"></span><span class="status-text">Online</span>
+                    </div>
+                </div>
+                <button class="chat-close-btn" id="chatCloseBtn">&times;</button>
+            </div>
+            <div class="chat-body" id="chatBody">
+                <div class="message bot-message">
+                    Hi there! 👋 I'm the CDX AI Assistant. How can I help you today?
+                </div>
+            </div>
+            <div class="chat-footer">
+                <form id="chatForm">
+                    <input type="text" id="chatInput" placeholder="Type your message..." autocomplete="off" required>
+                    <button type="submit" class="chat-send-btn"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
         </div>
     </div>
     <script src="assests/js/script.js"></script>

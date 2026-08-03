@@ -61,7 +61,7 @@
             video: 'https://www.w3schools.com/html/mov_bbb.mp4',
             tech: ['Laravel', 'Vue.js', 'MySQL', 'Tailwind'],
             features: ['Product catalog with filters', 'Secure cart & checkout', 'Multiple payment gateways', 'Order management system', 'Analytics dashboard'],
-            links: { demo: '#', github: '#' }
+            links: { demo: '#   ', github: '#' }
         }, {
             id: 2,
             title: 'Fitness Tracker App',
@@ -74,14 +74,13 @@
             links: { demo: '#', github: '#' }
         }, {
             id: 3,
-            title: 'Task Management App',
-            description: 'Collaborative task board with real-time updates, drag & drop, and team workspaces.',
+            title: 'AK Voice Studio',
+            description: 'AK Voice Studio is a complete voice-over marketplace website created for freelancers and clients to connect and collaborate.',
             category: 'react',
-            image: 'https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?w=600&h=400&fit=crop',
-            video: 'https://www.w3schools.com/html/mov_bbb.mp4',
-            tech: ['React', 'Firebase', 'Tailwind'],
+            image: 'assests/images/Akvoice.png',
+            video: 'assests/projectvideos/Akvoice.mp4',
+            tech: ['React', 'Python'],
             features: ['Real-time updates', 'Team workspaces', 'Task assignments & deadlines', 'Progress tracking', 'File attachments'],
-            links: { demo: '#', github: '#' }
         }, {
             id: 4,
             title: 'Creative Portfolio Builder',
@@ -272,7 +271,7 @@
                     <div class="tech-tags">${p.tech.map(t => `<span>${t}</span>`).join('')}</div>
                     <div class="card-links">
                       <a href="#" onclick="event.preventDefault();"><i class="fas fa-info-circle"></i> Quick View</a>
-                      <a href="${p.links.github}" target="_blank" onclick="event.stopPropagation();"><i class="fab fa-github"></i> GitHub</a>
+                      <a href="${p.links ? p.links.github : '#'}" target="_blank" onclick="event.stopPropagation();"><i class="fab fa-github"></i> GitHub</a>
                     </div>
                   </div>
                 `;
@@ -357,8 +356,8 @@
                 <h4 style="margin-top:16px;font-family:var(--font-display);">Key Features</h4>
                 <ul class="modal-features">${project.features.map(f => `<li><i class="fas fa-check-circle"></i> ${f}</li>`).join('')}</ul>
                 <div style="display:flex;gap:16px;margin-top:24px;flex-wrap:wrap;">
-                  <a href="${project.links.demo}" target="_blank" class="btn btn-primary btn-sm"><span><i class="fas fa-external-link-alt"></i> Live Demo</span></a>
-                  <a href="${project.links.github}" target="_blank" class="btn btn-outline btn-sm"><span><i class="fab fa-github"></i> GitHub</span></a>
+                  <a href="${project.links ? project.links.demo : '#'}" target="_blank" class="btn btn-primary btn-sm"><span><i class="fas fa-external-link-alt"></i> Live Demo</span></a>
+                  <a href="${project.links ? project.links.github : '#'}" target="_blank" class="btn btn-outline btn-sm"><span><i class="fab fa-github"></i> GitHub</span></a>
                 </div>
               `;
             modalOverlay.classList.add('active');
@@ -512,13 +511,18 @@
         // LOADING SCREEN
         // ============================================================
 
-        window.addEventListener('load', () => {
-            document.getElementById('loader').classList.add('hidden');
-            renderProjects('all');
+        const hideLoader = () => {
             const loader = document.getElementById('loader');
-            if(loader) loader.classList.add('hidden');
-            if(typeof renderProjects !== 'undefined') renderProjects('all');
-        });
+            if (loader && !loader.classList.contains('hidden')) {
+                loader.classList.add('hidden');
+                if (typeof renderProjects !== 'undefined') renderProjects('all');
+            }
+        };
+
+        // Hide loader when DOM is ready, on window load, or fallback timeout
+        document.addEventListener('DOMContentLoaded', hideLoader);
+        window.addEventListener('load', hideLoader);
+        setTimeout(hideLoader, 800);
 
         // ============================================================
         // CONTACT FORM
@@ -528,7 +532,22 @@
         if (contactForm) {
             contactForm.addEventListener('submit', (e) => {
                 e.preventDefault();
-                alert('🎉 Thank you for reaching out! We\'ll get back to you within 24 hours.');
+                
+                const inputs = contactForm.querySelectorAll('input, textarea');
+                const name = inputs[0] ? inputs[0].value.trim() : '';
+                const email = inputs[1] ? inputs[1].value.trim() : '';
+                const subject = inputs[2] ? inputs[2].value.trim() : '';
+                const message = inputs[3] ? inputs[3].value.trim() : '';
+                
+                let waText = `Hello Connecting DotX!\n\nI would like to discuss a project.\n\n`;
+                if (name) waText += `*Name:* ${name}\n`;
+                if (email) waText += `*Email:* ${email}\n`;
+                if (subject) waText += `*Subject:* ${subject}\n`;
+                if (message) waText += `*Message:* ${message}\n`;
+                
+                const waUrl = `https://wa.me/923361113689?text=${encodeURIComponent(waText)}`;
+                window.open(waUrl, '_blank');
+                
                 e.target.reset();
             });
         }
@@ -586,8 +605,8 @@
                                     </div>
                                     <h4>Project Links</h4>
                                     <div class="sidebar-links">
-                                        <a href="${project.links.demo}" target="_blank" class="btn btn-primary btn-sm" style="display:flex; justify-content:center;"><span><i class="fas fa-external-link-alt"></i> External Demo</span></a>
-                                        <a href="${project.links.github}" target="_blank" class="btn btn-outline btn-sm" style="display:flex; justify-content:center;"><span><i class="fab fa-github"></i> GitHub Repo</span></a>
+                                        <a href="${project.links ? project.links.demo : '#'}" target="_blank" class="btn btn-primary btn-sm" style="display:flex; justify-content:center;"><span><i class="fas fa-external-link-alt"></i> External Demo</span></a>
+                                        <a href="${project.links ? project.links.github : '#'}" target="_blank" class="btn btn-outline btn-sm" style="display:flex; justify-content:center;"><span><i class="fab fa-github"></i> GitHub Repo</span></a>
                                     </div>
                                 </div>
                             </div>
@@ -596,5 +615,79 @@
                 `;
             } else {
                 detailContainer.innerHTML = `<div class="container" style="padding:200px 0; text-align:center;"><h2>Project Not Found</h2><a href="projects.html" class="btn btn-primary" style="margin-top:20px;">Back to Projects</a></div>`;
+            }
+        }
+
+        // ============================================================
+        // AI CHATBOT WIDGET
+        // ============================================================
+
+        const chatToggleBtn = document.getElementById('chatToggleBtn');
+        const chatWindow = document.getElementById('chatWindow');
+        const chatCloseBtn = document.getElementById('chatCloseBtn');
+        const chatForm = document.getElementById('chatForm');
+        const chatInput = document.getElementById('chatInput');
+        const chatBody = document.getElementById('chatBody');
+
+        if (chatToggleBtn && chatWindow) {
+            // Toggle Chat Window
+            chatToggleBtn.addEventListener('click', () => {
+                chatWindow.classList.toggle('open');
+                if (chatWindow.classList.contains('open')) {
+                    chatInput.focus();
+                }
+            });
+
+            // Close Chat Window
+            chatCloseBtn.addEventListener('click', () => {
+                chatWindow.classList.remove('open');
+            });
+
+            // Handle Chat Submission
+            chatForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const userText = chatInput.value.trim();
+                if (!userText) return;
+
+                // Add User Message
+                addMessage(userText, 'user-message');
+                chatInput.value = '';
+
+                // Show Typing Indicator
+                const typingIndicator = document.createElement('div');
+                typingIndicator.className = 'typing-indicator fade-in';
+                typingIndicator.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+                chatBody.appendChild(typingIndicator);
+                chatBody.scrollTop = chatBody.scrollHeight;
+
+                // Simulate Bot Response
+                setTimeout(() => {
+                    chatBody.removeChild(typingIndicator);
+                    const botResponse = getBotResponse(userText);
+                    addMessage(botResponse, 'bot-message');
+                }, 1500);
+            });
+
+            function addMessage(text, className) {
+                const msgDiv = document.createElement('div');
+                msgDiv.className = `message ${className}`;
+                msgDiv.textContent = text;
+                chatBody.appendChild(msgDiv);
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }
+
+            function getBotResponse(input) {
+                const lowerInput = input.toLowerCase();
+                if (lowerInput.includes('hello') || lowerInput.includes('hi')) {
+                    return "Hello! How can I assist you with your digital needs today?";
+                } else if (lowerInput.includes('service') || lowerInput.includes('what do you do')) {
+                    return "We offer a wide range of services including Web Development, Video Editing, Digital Marketing, and YouTube Automation. Which one are you interested in?";
+                } else if (lowerInput.includes('pricing') || lowerInput.includes('cost')) {
+                    return "Our pricing is tailored to your specific needs. Please leave your email or go to our Contact page to get a custom quote!";
+                } else if (lowerInput.includes('contact') || lowerInput.includes('email')) {
+                    return "You can reach us at info@connectingdotx.com or call us at +92 336 1113689.";
+                } else {
+                    return "Thanks for reaching out! I'm still learning, but one of our human experts will get back to you soon if you leave your contact info.";
+                }
             }
         }
